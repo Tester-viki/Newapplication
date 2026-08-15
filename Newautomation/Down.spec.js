@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test')
 
-test("Handle dropdowns", async ({ page }) => {
+test("Handle dropdowns - Newautomation", async ({ page }) => {
 
     await page.goto('https://testautomationpractice.blogspot.com/');
 
@@ -54,10 +54,50 @@ test("Handle dropdowns", async ({ page }) => {
     const selectedColor = 'Red';
     await page.locator('#colors').selectOption(selectedColor)
     console.log(`\x1b[31mSelected value: ${selectedColor}\x1b[0m`);
+    await page.waitForTimeout(4000)
+
+    await page.locator("#animals").selectOption([{ label: 'Cat' }, { label: 'Dog' }]);
+
+    // await page.locator("text='23'").click();
+    // await page.locator("a[data-date='23']").click();
+
+    const selectedDate = '23';
+
+    // Open date picker first
+    await page.click("#datepicker");   // replace with your actual locator
+
+    // Wait until calendar is visible
+    await page.waitForSelector(`a[data-date='${selectedDate}']`);
+
+    // Click the date
+    await page.locator(`a[data-date='${selectedDate}']`).click();
+
+
+    const selectedDateValue = await page.locator("#datepicker").inputValue();
+    console.log(`\x1b[31mSelected date: ${selectedDateValue}\x1b[0m`);
     await page.waitForTimeout(2000)
 
-  
+    await page.mouse.wheel(0, 350);
+
+    const selecteedDate = '10';
+    
+      // Open date picker first
+    await page.click("#txtDate");   // replace with your actual locator
+
+    // Wait until calendar is visible
+    await page.waitForSelector(`a[data-date='${selecteedDate}']`);
+    
+    // Click the date
+    await page.locator(`a[data-date='${selectedDate}']`).click();
+    await page.waitForTimeout(2000);
+
+
+    // const selecteddatepicker = 'Red';
+    // await page.locator('#datepicker').selectOption(selecteddate)
+    // console.log(`\x1b[31mSelected value: ${datepicker}\x1b[0m`);
+    // await page.waitForTimeout(4000)
 
      await page.close();
     // await page.click()
+
 });
