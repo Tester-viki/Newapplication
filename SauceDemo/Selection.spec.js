@@ -39,6 +39,7 @@ test('Complete purchase flow', async ({ page }) => {
 
     )
     
+    await page.close();
     // await expect(page).toHaveURL(/checkout/);
     
 
